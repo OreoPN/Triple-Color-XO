@@ -16,7 +16,7 @@ public class Player {
         amount.put("green", 3);
     }
 
-    public Map amount;
+    public Map<String, Integer> amount;
     public String name = "Player";
     public String symbol = "";
 }

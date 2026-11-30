@@ -1,6 +1,6 @@
 # Triple Color XO
 
-![Java](https://img.shields.io/badge/Java-22-ED8B00?logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?logo=openjdk&logoColor=white)
 ![Swing](https://img.shields.io/badge/GUI-Java%20Swing-5382A1)
 ![Build](https://img.shields.io/badge/Build-Apache%20Ant%20%7C%20NetBeans-1B6AC6?logo=apacheant&logoColor=white)
 
@@ -29,7 +29,9 @@ Triple Color XO is a two-player desktop Tic-Tac-Toe variant built with Java Swin
 | 🟡 เหลือง | 3 | ช่องว่าง หรือทับหมากเขียวของอีกฝ่าย |
 | 🟢 เขียว | 3 | ช่องว่างเท่านั้น |
 
-- ชื่อผู้เล่นที่เป็น**สีเขียว**คือคนที่ถึงตาเล่น
+- ถ้าผู้เล่นที่ถึงตา**ไม่มีช่องให้ลงได้เลย** จะข้ามตาไปให้อีกฝ่ายเล่นต่อ
+- ถ้า**ทั้งสองฝ่ายลงไม่ได้** ถือว่าเสมอ แล้วเริ่มกระดานใหม่
+- ชื่อผู้เล่นที่เป็น**สีเขียว**คือคนที่ถึงตาเล่น ส่วนสีที่หมากหมดแล้วจะกดเลือกไม่ได้
 - กดปุ่ม **…** ระหว่างเล่นเพื่อดูวิธีเล่น หรือ **Back to Menu** เพื่อกลับเมนูหลัก
 
 ## ตั้งค่า
@@ -42,7 +44,7 @@ Triple Color XO is a two-player desktop Tic-Tac-Toe variant built with Java Swin
 
 ## วิธีรัน
 
-ต้องมี **JDK 22** ขึ้นไป
+ต้องมี **JDK 17** ขึ้นไป
 
 **Apache NetBeans (ง่ายที่สุด)**
 

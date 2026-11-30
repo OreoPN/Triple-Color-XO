@@ -41,11 +41,11 @@ public class Menu extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(500, 550));
 
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 0, 48)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 0, 44)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Tic Tac Toe");
+        jLabel1.setText("Triple Color XO");
         jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        jLabel1.setPreferredSize(new java.awt.Dimension(300, 50));
+        jLabel1.setPreferredSize(new java.awt.Dimension(400, 60));
 
         btn_play.setText("Play");
         btn_play.setPreferredSize(new java.awt.Dimension(100, 40));
@@ -76,9 +76,9 @@ public class Menu extends javax.swing.JFrame {
         layout.setHorizontalGroup(
                 layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addContainerGap(122, Short.MAX_VALUE)
+                                .addContainerGap(50, Short.MAX_VALUE)
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(100, 100, 100))
+                                .addGap(50, 50, 50))
                         .addGroup(layout.createSequentialGroup()
                                 .addGap(198, 198, 198)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -181,7 +181,7 @@ public class Menu extends javax.swing.JFrame {
     }
 
     private void handleAbout() {
-        JOptionPane.showMessageDialog(this, "About this Game\nTriple Tic Tac Toe\nVersion 1.0");
+        JOptionPane.showMessageDialog(this, "About this Game\nTriple Color XO\nVersion 1.1");
     }
 
     private void handleSelectPlayerStart() {

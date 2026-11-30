@@ -7,7 +7,7 @@ public class Project {
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 Menu menuWindow = new Menu("", "", "x", "o", true);
-                menuWindow.setTitle("Tic Tac Toe");
+                menuWindow.setTitle("Triple Color XO");
                 menuWindow.setVisible(true);
             }
         });

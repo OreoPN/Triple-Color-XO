@@ -39,6 +39,7 @@ public class Game extends javax.swing.JFrame {
 
         this.Player1Turn = start;
         this.start = start;
+        this.setTitle("Triple Color XO");
         display();
     }
 
@@ -320,6 +321,9 @@ public class Game extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private static final String EMPTY = "\u200E";
+    private static final String[] COLORS = {"red", "yellow", "green"};
+
     public void display(){
         if(Player1Turn){
             p1.setForeground(Color.green);
@@ -329,175 +333,197 @@ public class Game extends javax.swing.JFrame {
             p2.setForeground(Color.green);
         }
 
-        p1_red.setText("red: "+ Player1.amount.get("red"));
-        p1_green.setText("green: "+ Player1.amount.get("green"));
-        p1_yellow.setText("yellow: "+ Player1.amount.get("yellow"));
+        p1_red.setText("red: " + getAmount(Player1, "red"));
+        p1_yellow.setText("yellow: " + getAmount(Player1, "yellow"));
+        p1_green.setText("green: " + getAmount(Player1, "green"));
 
-        p2_red.setText("red: "+ Player2.amount.get("red"));
-        p2_yellow.setText("yellow: "+ Player2.amount.get("yellow"));
-        p2_green.setText("green: "+ Player2.amount.get("green"));
+        p2_red.setText("red: " + getAmount(Player2, "red"));
+        p2_yellow.setText("yellow: " + getAmount(Player2, "yellow"));
+        p2_green.setText("green: " + getAmount(Player2, "green"));
+
+        updateColorChoice(Player1, p1_red, p1_yellow, p1_green);
+        updateColorChoice(Player2, p2_red, p2_yellow, p2_green);
     }
 
-    //‎
-    private void handleButtonClick(javax.swing.JToggleButton button) {
-        if (Player1Turn) {
-            if(Objects.equals(button.getText(), Player1.symbol)){
-                return;
+    // ปิดตัวเลือกสีที่หมากหมดแล้ว และย้ายไปเลือกสีที่ยังเหลืออยู่ให้อัตโนมัติ
+    private void updateColorChoice(Player player, JRadioButton red, JRadioButton yellow, JRadioButton green) {
+        JRadioButton[] buttons = {red, yellow, green};
+        for (int i = 0; i < COLORS.length; i++) {
+            buttons[i].setEnabled(getAmount(player, COLORS[i]) > 0);
+        }
+        for (int i = 0; i < COLORS.length; i++) {
+            if (buttons[i].isSelected() && !buttons[i].isEnabled()) {
+                for (int j = COLORS.length - 1; j >= 0; j--) {
+                    if (buttons[j].isEnabled()) {
+                        buttons[j].setSelected(true);
+                        break;
+                    }
+                }
+                break;
             }
-            if(p1_red.isSelected()){
-                if((int) Player1.amount.get("red") <= 0){
-                    return;
-                }
-                if(button.getForeground() == Color.green || button.getForeground() == Color.yellow || Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player1.symbol);
-                    button.setForeground(Color.red);
-                    int amount = (int) Player1.amount.get("red");
-                    amount--;
-                    Player1.amount.replace("red", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }else if(p1_yellow.isSelected()){
-                if((int) Player1.amount.get("yellow") <= 0){
-                    return;
-                }
-                if(button.getForeground() == Color.green || Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player1.symbol);
-                    button.setForeground(Color.yellow);
-                    int amount = (int) Player1.amount.get("yellow");
-                    amount--;
-                    Player1.amount.replace("yellow", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }else if(p1_green.isSelected()) {
-                if((int) Player1.amount.get("green") <= 0){
-                    return;
-                }
-                if(Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player1.symbol);
-                    button.setForeground(Color.green);
-                    int amount = (int) Player1.amount.get("green");
-                    amount--;
-                    Player1.amount.replace("green", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }
+        }
+    }
 
+    private int getAmount(Player player, String color) {
+        Integer amount = player.amount.get(color);
+        return amount == null ? 0 : amount;
+    }
+
+    private Color toColor(String color) {
+        switch (color) {
+            case "red": return Color.red;
+            case "yellow": return Color.yellow;
+            default: return Color.green;
+        }
+    }
+
+    private String selectedColor(boolean player1) {
+        if (player1) {
+            if (p1_red.isSelected()) return "red";
+            if (p1_yellow.isSelected()) return "yellow";
+            if (p1_green.isSelected()) return "green";
         } else {
-            if(Objects.equals(button.getText(), Player2.symbol)){
-                return;
-            }
-            if(p2_red.isSelected()){
-                if((int) Player2.amount.get("red") <= 0){
-                    return;
-                }
-                if(button.getForeground() == Color.green || button.getForeground() == Color.yellow || Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player2.symbol);
-                    button.setForeground(Color.red);
-                    int amount = (int) Player2.amount.get("red");
-                    amount--;
-                    Player2.amount.replace("red", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }else if(p2_yellow.isSelected()){
-                if((int) Player2.amount.get("yellow") <= 0){
-                    return;
-                }
-                if(button.getForeground() == Color.green || Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player2.symbol);
-                    button.setForeground(Color.yellow);
-                    int amount = (int) Player2.amount.get("yellow");
-                    amount--;
-                    Player2.amount.replace("yellow", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }else if(p2_green.isSelected())  {
-                if((int) Player2.amount.get("green") <= 0){
-                    return;
-                }
-                if(Objects.equals(button.getText(), "") || Objects.equals(button.getText(), "\u200E")){
-                    button.setText(this.Player2.symbol);
-                    button.setForeground(Color.green);
-                    int amount = (int) Player2.amount.get("green");
-                    amount--;
-                    Player2.amount.replace("green", amount);
-                    this.Player1Turn = !this.Player1Turn;
-                }
-            }
+            if (p2_red.isSelected()) return "red";
+            if (p2_yellow.isSelected()) return "yellow";
+            if (p2_green.isSelected()) return "green";
         }
-        button.setSelected(false);
-        checkForWin();
-        display();
-//        if(button.getForeground() == Color.red){
-//            button.setEnabled(false);
-//        }
+        return null;
     }
 
-    private void checkForWin() {
-        String b1 = btn1.getText();
-        String b2 = btn2.getText();
-        String b3 = btn3.getText();
-        String b4 = btn4.getText();
-        String b5 = btn5.getText();
-        String b6 = btn6.getText();
-        String b7 = btn7.getText();
-        String b8 = btn8.getText();
-        String b9 = btn9.getText();
+    private boolean isEmptyCell(javax.swing.JToggleButton button) {
+        String text = button.getText();
+        return text == null || text.isEmpty() || text.equals(EMPTY);
+    }
 
-        if (checkMatch(b1, b2, b3) || checkMatch(b4, b5, b6) || checkMatch(b7, b8, b9)
-                || checkMatch(b1, b4, b7) || checkMatch(b2, b5, b8) || checkMatch(b3, b6, b9)
-                || checkMatch(b1, b5, b9) || checkMatch(b3, b5, b7)) {
-            String winner = Player1Turn ? Player2.name : Player1.name;
-            JOptionPane.showMessageDialog(this, winner + " Wins!");
-            resetGame();
-        } else if (isBoardFull()) {
-            JOptionPane.showMessageDialog(this, "It's a Draw!");
-            resetGame();
+    // กติกา: ช่องว่างลงได้ทุกสี / แดงทับเหลืองหรือเขียวของอีกฝ่าย / เหลืองทับเขียวของอีกฝ่าย / เขียวลงได้เฉพาะช่องว่าง
+    private boolean canPlace(javax.swing.JToggleButton button, Player player, String color) {
+        if (color == null || getAmount(player, color) <= 0) {
+            return false;
         }
+        if (isEmptyCell(button)) {
+            return true;
+        }
+        if (button.getText().equals(player.symbol)) {
+            return false;
+        }
+        Color current = button.getForeground();
+        if (color.equals("red")) {
+            return Color.green.equals(current) || Color.yellow.equals(current);
+        }
+        if (color.equals("yellow")) {
+            return Color.green.equals(current);
+        }
+        return false;
+    }
+
+    private javax.swing.JToggleButton[] boardButtons() {
+        return new javax.swing.JToggleButton[]{btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9};
+    }
+
+    private boolean hasAnyMove(Player player) {
+        for (javax.swing.JToggleButton button : boardButtons()) {
+            for (String color : COLORS) {
+                if (canPlace(button, player, color)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    protected void showMessage(String message) {
+        JOptionPane.showMessageDialog(this, message);
+    }
+
+    private void handleButtonClick(javax.swing.JToggleButton button) {
+        button.setSelected(false);
+        Player current = Player1Turn ? Player1 : Player2;
+        String color = selectedColor(Player1Turn);
+
+        if (!canPlace(button, current, color)) {
+            return;
+        }
+
+        button.setText(current.symbol);
+        button.setForeground(toColor(color));
+        current.amount.put(color, getAmount(current, color) - 1);
+        Player1Turn = !Player1Turn;
+        display();
+
+        if (checkForWin()) {
+            return;
+        }
+        checkNoMoves();
+    }
+
+    // ถ้าผู้เล่นที่ถึงตาไม่มีช่องให้ลงเลย ให้ข้ามตาไปอีกฝ่าย ถ้าทั้งสองฝ่ายลงไม่ได้ทั้งคู่ถือว่าเสมอ
+    private void checkNoMoves() {
+        Player current = Player1Turn ? Player1 : Player2;
+        Player other = Player1Turn ? Player2 : Player1;
+        if (hasAnyMove(current)) {
+            return;
+        }
+        if (!hasAnyMove(other)) {
+            showMessage("It's a Draw!");
+            resetGame();
+            return;
+        }
+        showMessage(current.name + " has no available move. " + other.name + " plays again.");
+        Player1Turn = !Player1Turn;
+        display();
+    }
+
+    private boolean checkForWin() {
+        javax.swing.JToggleButton[] b = boardButtons();
+        int[][] lines = {
+            {0, 1, 2}, {3, 4, 5}, {6, 7, 8},
+            {0, 3, 6}, {1, 4, 7}, {2, 5, 8},
+            {0, 4, 8}, {2, 4, 6}
+        };
+        for (int[] line : lines) {
+            if (checkMatch(b[line[0]].getText(), b[line[1]].getText(), b[line[2]].getText())) {
+                String winner = Player1Turn ? Player2.name : Player1.name;
+                showMessage(winner + " Wins!");
+                resetGame();
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean checkMatch(String a, String b, String c) {
-        return !a.equals("\u200E") && a.equals(b) && b.equals(c);
-    }
-
-    private boolean isBoardFull() {
-        if(((int) Player1.amount.get("red") == 0 &&(int) Player1.amount.get("yellow") == 0) && ((int) Player2.amount.get("red") == 0 &&(int) Player2.amount.get("yellow") == 0)){
-            return true;
-        }
-        return !btn1.isEnabled() && !btn2.isEnabled() && !btn3.isEnabled()
-                && !btn4.isEnabled() && !btn5.isEnabled() && !btn6.isEnabled()
-                && !btn7.isEnabled() && !btn8.isEnabled() && !btn9.isEnabled();
+        return a != null && !a.isEmpty() && !a.equals(EMPTY) && a.equals(b) && b.equals(c);
     }
 
     private void resetGame() {
-        resetButton(btn1);
-        resetButton(btn2);
-        resetButton(btn3);
-        resetButton(btn4);
-        resetButton(btn5);
-        resetButton(btn6);
-        resetButton(btn7);
-        resetButton(btn8);
-        resetButton(btn9);
+        for (javax.swing.JToggleButton button : boardButtons()) {
+            resetButton(button);
+        }
 
-        Player1.amount.replace("green", 3);
-        Player1.amount.replace("yellow", 3);
-        Player1.amount.replace("red", 2);
+        Player1.amount.put("red", 2);
+        Player1.amount.put("yellow", 3);
+        Player1.amount.put("green", 3);
 
-        Player2.amount.replace("green", 3);
-        Player2.amount.replace("yellow", 3);
-        Player2.amount.replace("red", 2);
+        Player2.amount.put("red", 2);
+        Player2.amount.put("yellow", 3);
+        Player2.amount.put("green", 3);
 
-
+        p1_green.setSelected(true);
+        p2_green.setSelected(true);
         Player1Turn = start;
+        display();
     }
 
     private void resetButton(javax.swing.JToggleButton button) {
-        button.setText("\u200E");
+        button.setText(EMPTY);
+        button.setForeground(Color.black);
+        button.setSelected(false);
         button.setEnabled(true);
     }
 
     private void ToMenu(){
         Menu menuWindow = new Menu(Player1.name, Player2.name, Player1.symbol, Player2.symbol, start);
+        menuWindow.setTitle("Triple Color XO");
         menuWindow.setVisible(true);
         this.dispose();
     }
@@ -506,12 +532,14 @@ public class Game extends javax.swing.JFrame {
 
         String text = """
                 How to Play
-                Player Turn: Look at the player's name. If it’s highlighted in green, it’s their turn.
-                Rules: Similar to classic Tic-Tac-Toe, but with a twist — players can replace each other's moves according to the following rules:
+                Player Turn: Look at the player's name. If it's highlighted in green, it's their turn.
+                Rules: Similar to classic Tic-Tac-Toe, but with a twist. Players can replace each other's moves according to the following rules:
                   - Red can replace Yellow and Green.
                   - Yellow can replace Green.
-                  - Green cannot replace any other color.""";
-        JOptionPane.showMessageDialog(this, text);
+                  - Green can only be placed on an empty square.
+                If a player has no available move, the turn passes to the other player.
+                If neither player can move, the game is a draw.""";
+        showMessage(text);
     }
 
     private void btn1ActionPerformed(java.awt.event.ActionEvent evt) {
